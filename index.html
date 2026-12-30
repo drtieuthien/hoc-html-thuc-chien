@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Khóa tự học HTML bằng tiếng Việt với ví dụ và bài thực hành tương tác.">
+  <title>Học HTML thực chiến</title>
+  <style>:root{color-scheme:light;--ink:#172c38;--muted:#526674;--accent:#086b69;--accent-dark:#075250;--line:#d3e0e2;--paper:#fff;--wash:#f2f7f7;--soft:#e2f2ef;--code:#142936;--focus:#b35317;--radius:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--accent);border-radius:9px;background:var(--accent);color:#fff;padding:.55rem .95rem;font-weight:650;line-height:1.4}
+button:hover{background:var(--accent-dark)}
+button:disabled{opacity:.45;cursor:default}
+button.secondary{background:var(--paper);color:var(--accent-dark);border-color:var(--line)}
+button.secondary:hover{background:var(--soft)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-100px;background:white;padding:.6rem;z-index:10}
+.skip:focus{top:.5rem}
+.top{background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem clamp(1rem,3vw,2.5rem)}
+.brand{display:flex;gap:.8rem;align-items:center;line-height:1.25}
+.brand-icon{display:grid;place-items:center;background:var(--accent);color:white;width:46px;height:46px;border-radius:12px;font:700 20px ui-monospace,Consolas,monospace}
+.brand strong{font-size:1.2rem;display:block}.brand small{display:block;color:var(--muted);margin-top:.2rem}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 80px)}
+.sidebar{padding:1.5rem 1.1rem;border-right:1px solid var(--line);background:#f9fbfb;align-self:start;position:sticky;top:0;max-height:100vh;overflow:auto}
+.progress-label{display:flex;justify-content:space-between;gap:.4rem;font-size:.9rem}
+.progress-track{height:9px;border-radius:20px;background:#dce7e6;overflow:hidden;margin:.55rem 0 1.1rem}
+#progress-fill{background:var(--accent);height:100%;width:0;transition:width .2s}
+.search-label,.side-note{font-size:.83rem;color:var(--muted)}
+#search{width:100%;border:1px solid var(--line);border-radius:8px;background:white;padding:.5rem .65rem;color:var(--ink);margin:.25rem 0 .8rem}
+.nav-group{font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;font-weight:750;color:var(--muted);margin:1rem .4rem .3rem}
+.nav-item{width:100%;display:flex;align-items:baseline;gap:.55rem;text-align:left;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:.9rem;padding:.48rem .5rem;font-weight:500}
+.nav-item:hover{background:#e8f2f1}.nav-item[aria-current=page]{background:var(--soft);color:var(--accent-dark);font-weight:750;box-shadow:inset 3px 0 var(--accent)}
+.nav-item .num{color:var(--muted);min-width:1.65rem;font:600 .8rem ui-monospace,Consolas,monospace}
+.side-note{border-top:1px solid var(--line);padding-top:.8rem;margin-top:1.1rem}
+.mobile-toggle{display:none}
+main{min-width:0;padding:clamp(1rem,3vw,2.7rem);max-width:1150px;width:100%;margin:auto;align-self:start}
+.welcome{background:linear-gradient(120deg,#e0f2ee,#f7fbfa 78%);border:1px solid #c4deda;border-radius:22px;padding:clamp(1.2rem,3vw,2.4rem);margin-bottom:1.7rem}
+.eyebrow,.kicker{font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-dark)}
+h1,h2,h3,h4{line-height:1.23;margin:0 0 .65rem;color:var(--ink)}
+h1{font-size:clamp(1.85rem,3.5vw,3.1rem);letter-spacing:-.035em;max-width:850px}
+h2{font-size:clamp(1.55rem,2.7vw,2.2rem);letter-spacing:-.025em}
+h3{font-size:1.24rem}h4{font-size:1rem}
+p{margin:.45rem 0 .85rem}
+.welcome h1{margin:.45rem 0 .65rem}.welcome p{max-width:760px}
+.roadmap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin:1.15rem 0}
+.roadmap div{background:#fff;border:1px solid #c6dedb;border-radius:11px;padding:.7rem .75rem;display:flex;flex-direction:column}
+.roadmap b{color:var(--accent);font:700 .8rem ui-monospace,Consolas,monospace}.roadmap span{font-weight:700}.roadmap small{color:var(--muted)}
+details summary{cursor:pointer;font-weight:650;color:var(--accent-dark)}
+.start-guide{border-top:1px solid #c4deda;padding-top:.75rem}
+.lesson-head{margin:0 0 1.15rem}.lesson-head h2{margin:.3rem 0}.lesson-head p{color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1rem,2.4vw,1.6rem);margin-bottom:1rem;min-width:0}
+.concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-top:1rem}
+.concept{border:1px solid var(--line);background:#f7faf9;border-radius:11px;padding:.85rem;font-size:.91rem}
+.concept b{display:block;color:var(--accent-dark);margin-bottom:.25rem}
+.visual{background:#edf6f4;border:1px solid #c4deda;border-radius:13px;padding:1rem;margin:.75rem 0 1rem;overflow:auto}
+.diagram{display:flex;gap:.65rem;align-items:center;justify-content:center;flex-wrap:wrap;min-height:125px}
+.node{border:1px solid #88b9b1;background:#fff;padding:.55rem .8rem;border-radius:9px;text-align:center;font:600 .88rem/1.5 ui-monospace,Consolas,monospace;color:var(--accent-dark)}
+.node.dark{background:var(--accent);color:#fff;border-color:var(--accent)}
+.node.warm{background:#fff2d8;border-color:#d6b87d;color:#694613}
+.arrow{color:var(--accent);font-weight:800;font-size:1.3rem}
+.branch{display:flex;align-items:center;gap:.45rem;flex-direction:column}
+.row{display:flex;gap:.45rem;align-items:center;justify-content:center;flex-wrap:wrap}
+.nest{border:1px solid #88b9b1;border-radius:12px;padding:.6rem;display:flex;flex-direction:column;align-items:center;gap:.45rem;background:#d9eeea;color:var(--accent-dark);font:650 .86rem ui-monospace,Consolas,monospace}
+.nest .nest{background:#eef8f6}
+.stack{display:flex;flex-direction:column;gap:.4rem;min-width:150px}
+.stack .node{padding:.4rem .7rem}
+.window{border:1px solid #92b9b3;background:white;border-radius:12px;overflow:hidden;min-width:min(240px,100%);max-width:100%}
+.window-bar{background:#dce9e7;padding:.4rem .7rem;color:#405c60;font-size:.78rem}
+.window-body{padding:.8rem 1rem}.window-body strong{display:block;font-size:1.2rem}
+.diagram-caption{font-size:.84rem;color:var(--muted);margin:.65rem 0 0;text-align:center}
+.mini-table{border-collapse:collapse;background:white;font-size:.88rem}
+.mini-table td,.mini-table th{border:1px solid #91b9b3;padding:.4rem .7rem}.mini-table th{background:#d9eeea}
+.example-grid,.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.85rem;align-items:start}
+.example-grid>div,.lab-grid>div{min-width:0}
+.panel-label{display:block;font-weight:700;font-size:.83rem;color:var(--muted);margin:0 0 .4rem}
+pre,code,textarea.editor{font-family:ui-monospace,Consolas,"Cascadia Code",monospace}
+pre{background:var(--code);color:#e8f5f5;border-radius:11px;padding:1rem;overflow:auto;font-size:.86rem;line-height:1.55;tab-size:2;margin:0}
+:not(pre)>code{background:#e8f1ef;color:#174c49;padding:.1rem .3rem;border-radius:4px;overflow-wrap:anywhere}
+.preview{border:1px solid var(--line);background:white;border-radius:10px;width:100%;height:250px;display:block}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}
+.actions button{font-size:.88rem}
+.notes{padding-left:1.3rem;margin:.8rem 0 0}.notes li{margin:.3rem 0}
+.editor{resize:vertical;width:100%;min-height:290px;border:1px solid #294653;border-radius:10px;background:var(--code);color:#e8f5f5;padding:1rem;line-height:1.55;font-size:.87rem;tab-size:2;display:block}
+.lab-grid .preview{height:290px}
+.lab.wide .lab-grid{grid-template-columns:minmax(0,1fr)}
+.lab.wide .preview{height:350px}
+.preview.narrow{width:min(360px,100%)}
+.lab{border-top:4px solid var(--accent)}
+.task{background:var(--soft);border-left:3px solid var(--accent);padding:.75rem 1rem;border-radius:0 9px 9px 0;margin:.7rem 0 1rem}
+.hint-box{background:#fff4dd;color:#674815;border:1px solid #e6cd97;border-radius:9px;padding:.7rem .9rem;margin:.65rem 0}
+.checks{list-style:none;padding:0;margin:.65rem 0}.checks li{padding:.35rem .55rem;margin:.25rem 0;border-radius:7px;background:#f2f6f5;font-size:.9rem}
+.checks .pass{background:#e0f3e8;color:#175833}.checks .fail{background:#fff0e5;color:#793e17}
+.status{font-size:.9rem;font-weight:650;color:var(--accent-dark)}
+.pager{display:flex;justify-content:space-between;gap:.8rem;margin:1.5rem 0 .5rem}
+.end-note,.muted{color:var(--muted);font-size:.84rem}
+dialog{width:min(620px,calc(100% - 2rem));max-height:85vh;border:1px solid var(--line);border-radius:18px;color:var(--ink);padding:1.4rem}
+dialog::backdrop{background:#10293288}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.reference-content h3{margin:1rem 0 .5rem}.reference-content dt{font-weight:700}.reference-content dd{margin:0 0 .5rem 1rem}
+[hidden]{display:none!important}
+@media(max-width:1050px){.shell{grid-template-columns:225px minmax(0,1fr)}.concepts{grid-template-columns:1fr}.example-grid,.lab-grid{grid-template-columns:minmax(0,1fr)}.preview{height:210px}.lab-grid .preview{height:230px}}
+@media(max-width:740px){.shell{display:block}.sidebar{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:1rem}.sidebar nav{max-height:190px;overflow:auto}.side-note{margin:.5rem 0 0}.roadmap{grid-template-columns:repeat(2,1fr)}.top{padding:.8rem 1rem}.brand strong{font-size:1rem}.brand-icon{width:36px;height:36px;font-size:16px}.top button{font-size:.8rem;padding:.5rem}.welcome{padding:1.1rem}}
+@media(max-width:740px){.mobile-toggle{display:block;width:100%;text-align:left}.sidebar.mobile-closed .search-label,.sidebar.mobile-closed #search,.sidebar.mobile-closed nav,.sidebar .side-note{display:none}.sidebar:not(.mobile-closed) .search-label{display:block;margin-top:.6rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+  <a class="skip" href="#lesson">Đến nội dung bài học</a>
+  <header class="top">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span><div><strong>Học HTML thực chiến</strong><small>Khóa tự học · Tiếng Việt</small></div></div>
+    <button id="reference" class="secondary" type="button">Tra cứu nhanh</button>
+  </header>
+  <div class="shell">
+    <aside class="sidebar mobile-closed" id="sidebar" aria-label="Lộ trình học">
+      <div class="progress-label"><strong>Tiến độ học</strong><span id="progress-text">0 / 16</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Tiến độ học" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
+      <button id="mobile-nav-toggle" class="secondary mobile-toggle" type="button" aria-expanded="false" aria-controls="chapter-nav">Danh sách bài học</button>
+      <label for="search" class="search-label">Tìm bài học</label>
+      <input id="search" type="search" placeholder="Ví dụ: biểu mẫu">
+      <nav id="chapter-nav" aria-label="Danh sách bài học"></nav>
+      <p class="side-note">Tiến độ và bản nháp được lưu trên trình duyệt này nếu trình duyệt cho phép.</p>
+    </aside>
+    <main id="lesson" tabindex="-1">
+      <section id="welcome" class="welcome">
+        <div class="eyebrow">LỘ TRÌNH TỰ HỌC</div>
+        <h1>Từ trang web đầu tiên đến dự án hoàn chỉnh</h1>
+        <p>Học từng bài ngắn, quan sát cấu trúc, sửa mã và kiểm tra kết quả. Mỗi bài có bài tập và lời giải để đối chiếu.</p>
+        <div class="roadmap">
+          <div><b>01</b><span>Nền tảng</span><small>Bài 1–4</small></div>
+          <div><b>02</b><span>Ngữ nghĩa</span><small>Bài 5–7</small></div>
+          <div><b>03</b><span>Ứng dụng</span><small>Bài 8–14</small></div>
+          <div><b>04</b><span>Dự án</span><small>Bài 15–16</small></div>
+        </div>
+        <details class="start-guide">
+          <summary>Chuẩn bị và tạo tệp HTML trên máy</summary>
+          <ol>
+            <li>Mở một trình soạn thảo văn bản như Notepad hoặc trình soạn thảo mã bạn có sẵn.</li>
+            <li>Tạo thư mục <code>hoc-html</code>. Tạo tệp mới và nhập ví dụ ở Bài 1.</li>
+            <li>Lưu thành <code>index.html</code> với mã hóa UTF-8. Trong Notepad, chọn loại “All files” để tránh đuôi .txt.</li>
+            <li>Mở <code>index.html</code> bằng trình duyệt. Sau mỗi lần sửa, lưu tệp rồi tải lại trang.</li>
+          </ol>
+          <p>Bạn cũng có thể làm toàn bộ bài tập ngay trong phòng thực hành bên dưới, không cần cài thêm gì.</p>
+        </details>
+      </section>
+      <div id="chapter-content"></div>
+      <div class="pager"><button id="prev" class="secondary" type="button">← Bài trước</button><button id="next" type="button">Bài tiếp →</button></div>
+      <p class="end-note">Tài liệu thực hành ngoại tuyến · HTML, CSS và JavaScript</p>
+    </main>
+  </div>
+  <dialog id="reference-dialog" aria-labelledby="ref-title">
+    <div class="dialog-head"><h2 id="ref-title">Tra cứu nhanh</h2><button id="close-ref" class="secondary" type="button">Đóng</button></div>
+    <div class="reference-content">
+      <h3>Cấu trúc tối thiểu</h3>
+      <pre><code>&lt;!doctype html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Tên trang&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Xin chào&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <h3>Thẻ thường gặp</h3>
+      <dl>
+        <dt>h1–h6, p</dt><dd>Tiêu đề theo cấp và đoạn văn.</dd>
+        <dt>a, img</dt><dd>Liên kết có href và ảnh có src, alt.</dd>
+        <dt>ul, ol, li</dt><dd>Danh sách và từng mục.</dd>
+        <dt>header, nav, main, footer</dt><dd>Các vùng theo vai trò.</dd>
+        <dt>form, label, input, button</dt><dd>Biểu mẫu, nhãn, trường và nút.</dd>
+        <dt>section, article, div</dt><dd>Nhóm chủ đề, nội dung độc lập và nhóm chung.</dd>
+      </dl>
+      <h3>Khi kết quả chưa đúng</h3>
+      <ul><li>Kiểm tra thẻ đóng và thứ tự lồng nhau.</li><li>Kiểm tra tên tệp, đuôi tệp và đường dẫn tương đối.</li><li>Đảm bảo đã lưu rồi tải lại trang.</li><li>Nhấn F12 để xem cây phần tử trong công cụ của trình duyệt.</li></ul>
+    </div>
+  </dialog>
+  <script id="course-data" type="application/json">[{"title":"Bắt đầu với HTML","level":"Nhập môn","duration":"20 phút","intro":"HTML mô tả cấu trúc và ý nghĩa của nội dung trang web. Trình duyệt đọc mã HTML rồi hiển thị thành trang bạn nhìn thấy.","concepts":[["Tệp .html","Lưu văn bản thuần với đuôi .html, ví dụ index.html. Mở tệp bằng trình duyệt để xem kết quả."],["Thẻ và phần tử","Một phần tử thường gồm thẻ mở, nội dung và thẻ đóng. Ví dụ \u003cp\u003eXin chào\u003c/p\u003e."],["Ba vai trò","HTML tạo cấu trúc, CSS trình bày, JavaScript thêm hành vi. Bạn có thể học HTML trước."]],"visual":"browser","example":"\u003c!doctype html\u003e\n\u003chtml lang=\"vi\"\u003e\n\u003chead\u003e\n  \u003cmeta charset=\"utf-8\"\u003e\n  \u003ctitle\u003eTrang đầu tiên\u003c/title\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n  \u003ch1\u003eXin chào!\u003c/h1\u003e\n  \u003cp\u003eĐây là trang web đầu tiên của tôi.\u003c/p\u003e\n\u003c/body\u003e\n\u003c/html\u003e","explanation":["DOCTYPE báo cho trình duyệt dùng chế độ HTML hiện đại.","head chứa thông tin về trang; title hiện trên tab trình duyệt.","body chứa nội dung hiển thị. h1 là tiêu đề chính, p là đoạn văn."],"task":"Tạo một trang có tiêu đề chính mang tên bạn và một đoạn văn giới thiệu.","starter":"\u003c!doctype html\u003e\n\u003chtml lang=\"vi\"\u003e\n\u003chead\u003e\u003cmeta charset=\"utf-8\"\u003e\u003ctitle\u003eTrang của tôi\u003c/title\u003e\u003c/head\u003e\n\u003cbody\u003e\n  \u003c!-- Thêm h1 và p ở đây --\u003e\n\u003c/body\u003e\n\u003c/html\u003e","solution":"\u003c!doctype html\u003e\n\u003chtml lang=\"vi\"\u003e\n\u003chead\u003e\u003cmeta charset=\"utf-8\"\u003e\u003ctitle\u003eTrang của tôi\u003c/title\u003e\u003c/head\u003e\n\u003cbody\u003e\n  \u003ch1\u003eMinh\u003c/h1\u003e\n  \u003cp\u003eTôi đang học HTML.\u003c/p\u003e\n\u003c/body\u003e\n\u003c/html\u003e","checks":[["Có tiêu đề h1 có nội dung","h1"],["Có đoạn văn p có nội dung","p"]],"hint":"Đặt \u003ch1\u003eTên bạn\u003c/h1\u003e và \u003cp\u003eGiới thiệu\u003c/p\u003e bên trong body."},{"title":"Thẻ, thuộc tính và lồng nhau","level":"Nhập môn","duration":"25 phút","intro":"Thuộc tính bổ sung thông tin cho phần tử. Khi lồng thẻ, hãy đóng thẻ bên trong trước thẻ bên ngoài.","concepts":[["Thuộc tính","Viết trong thẻ mở, thường theo dạng tên=\"giá trị\". id dùng để nhận diện duy nhất một phần tử trong trang."],["Cây HTML","Phần tử cha chứa phần tử con. Các phần tử cùng cha là anh em trong cây tài liệu."],["Thẻ rỗng","img, br và input không có thẻ đóng. Dấu / cuối thẻ không bắt buộc trong HTML."]],"visual":"tree","example":"\u003csection id=\"gioi-thieu\"\u003e\n  \u003ch2\u003eVề tôi\u003c/h2\u003e\n  \u003cp\u003eTôi thích \u003cstrong\u003elập trình\u003c/strong\u003e.\u003c/p\u003e\n\u003c/section\u003e","explanation":["section là cha của h2 và p.","strong nằm trong p và nhấn mạnh mức độ quan trọng.","id có thể dùng làm đích của liên kết #gioi-thieu."],"task":"Tạo một section có id thong-tin, bên trong có h2 và p chứa strong.","starter":"\u003csection id=\"thong-tin\"\u003e\n  \u003c!-- Thêm h2 và p có strong --\u003e\n\u003c/section\u003e","solution":"\u003csection id=\"thong-tin\"\u003e\n  \u003ch2\u003eThông tin\u003c/h2\u003e\n  \u003cp\u003eTôi thích \u003cstrong\u003eđọc sách\u003c/strong\u003e.\u003c/p\u003e\n\u003c/section\u003e","checks":[["Có section với id thong-tin","#thong-tin"],["Có h2 và p bên trong section","section h2|section p"],["Có strong trong đoạn văn","p strong"]],"hint":"Đặt strong bên trong p, rồi đóng \u003c/strong\u003e trước \u003c/p\u003e."},{"title":"Văn bản và liên kết","level":"Cơ bản","duration":"30 phút","intro":"Dùng tiêu đề để tổ chức nội dung và liên kết để dẫn người đọc đến trang khác hoặc một vị trí trong trang.","concepts":[["Hệ tiêu đề","h1 đến h6 thể hiện cấp độ. Hãy chọn theo cấu trúc nội dung, chỉnh kích thước bằng CSS khi cần."],["Liên kết","a dùng href để chỉ đích. #lien-he trỏ đến phần tử có id lien-he. Tệp cùng thư mục có thể dùng href=\"about.html\"."],["Nhấn mạnh","strong biểu thị tầm quan trọng, em biểu thị nhấn giọng. Văn bản liên kết nên nói rõ đích đến."]],"visual":"links","example":"\u003ch1\u003eNhật ký học tập\u003c/h1\u003e\n\u003cnav aria-label=\"Điều hướng trong trang\"\u003e\n  \u003ca href=\"#lien-he\"\u003eLiên hệ\u003c/a\u003e\n\u003c/nav\u003e\n\u003ch2\u003eHôm nay\u003c/h2\u003e\n\u003cp\u003eTôi học \u003cstrong\u003eHTML\u003c/strong\u003e và \u003cem\u003ethực hành\u003c/em\u003e.\u003c/p\u003e\n\u003ch2 id=\"lien-he\"\u003eLiên hệ\u003c/h2\u003e\n\u003cp\u003eHẹn gặp bạn ở bài tiếp theo.\u003c/p\u003e","explanation":["href=\"#lien-he\" nối tới id=\"lien-he\".","nav dành cho một nhóm liên kết điều hướng.","Dùng h2 cho mục con của h1.","Khi muốn hiển thị dấu \u003c như văn bản, viết \u0026lt;. Dùng \u0026amp; để hiển thị dấu \u0026 trong mã HTML."],"task":"Tạo liên kết nhảy đến mục Kỹ năng trong cùng trang.","starter":"\u003ch1\u003eHồ sơ\u003c/h1\u003e\n\u003c!-- Thêm liên kết tới #ky-nang --\u003e\n\u003ch2 id=\"ky-nang\"\u003eKỹ năng\u003c/h2\u003e\n\u003cp\u003eHTML\u003c/p\u003e","solution":"\u003ch1\u003eHồ sơ\u003c/h1\u003e\n\u003ca href=\"#ky-nang\"\u003eXem kỹ năng\u003c/a\u003e\n\u003ch2 id=\"ky-nang\"\u003eKỹ năng\u003c/h2\u003e\n\u003cp\u003eHTML\u003c/p\u003e","checks":[["Có liên kết tới #ky-nang","a[href='#ky-nang']"],["Có đích id tương ứng","#ky-nang"]],"hint":"Viết \u003ca href=\"#ky-nang\"\u003eXem kỹ năng\u003c/a\u003e."},{"title":"Ảnh, danh sách và bảng","level":"Cơ bản","duration":"40 phút","intro":"Chọn phần tử phù hợp với loại dữ liệu: ảnh cho hình minh họa, danh sách cho các mục, bảng cho dữ liệu có hàng và cột.","concepts":[["Ảnh","img cần src và alt. Mô tả ảnh có ý nghĩa bằng alt; ảnh trang trí thuần túy có thể dùng alt=\"\". Đặt tệp ảnh cạnh HTML để dùng đường dẫn tương đối."],["Danh sách","ul chứa li cho các mục không thứ tự. ol chứa li khi thứ tự quan trọng."],["Bảng dữ liệu","table chứa tr; th là ô tiêu đề, td là ô dữ liệu. caption đặt tên bảng, scope giúp xác định tiêu đề hàng hoặc cột."]],"visual":"table","example":"\u003cimg src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%2290%22%20viewBox%3D%220%200%20180%2090%22%3E%3Crect%20width%3D%22180%22%20height%3D%2290%22%20fill%3D%22%23d5eeea%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2222%22%20r%3D%2212%22%20fill%3D%22%23f0b94e%22%2F%3E%3Cpath%20d%3D%22M0%2090L55%2024L105%2090Z%22%20fill%3D%22%2308736c%22%2F%3E%3Cpath%20d%3D%22M65%2090L125%2038L180%2090Z%22%20fill%3D%22%234b9b8c%22%2F%3E%3C%2Fsvg%3E\" alt=\"Hai ngọn núi dưới mặt trời\" width=\"180\" height=\"90\"\u003e\n\u003ch2\u003eViệc hôm nay\u003c/h2\u003e\n\u003col\u003e\n  \u003cli\u003eĐọc bài\u003c/li\u003e\n  \u003cli\u003eViết HTML\u003c/li\u003e\n\u003c/ol\u003e\n\u003ctable\u003e\n  \u003ccaption\u003eTiến độ học\u003c/caption\u003e\n  \u003cthead\u003e\u003ctr\u003e\u003cth scope=\"col\"\u003eBài\u003c/th\u003e\u003cth scope=\"col\"\u003ePhút\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\n  \u003ctbody\u003e\u003ctr\u003e\u003ctd\u003eThẻ\u003c/td\u003e\u003ctd\u003e20\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\n\u003c/table\u003e","explanation":["thead nhóm hàng tiêu đề, tbody nhóm dữ liệu.","Mỗi tr là một hàng. Mỗi th hoặc td là một ô.","Để thử ảnh thật, lưu anh.jpg cạnh index.html rồi dùng \u003cimg src=\"anh.jpg\" alt=\"Mô tả ảnh\"\u003e.","Ảnh mẫu dùng dữ liệu SVG nhúng để xem được ngoại tuyến. Trong dự án của bạn, thay src dài bằng tên tệp ảnh như anh.jpg."],"task":"Tạo danh sách có thứ tự gồm ít nhất hai việc học và thêm một bảng có hàng tiêu đề, một hàng dữ liệu.","starter":"\u003ch1\u003eKế hoạch\u003c/h1\u003e\n\u003col\u003e\n  \u003cli\u003eĐọc HTML\u003c/li\u003e\n  \u003c!-- Thêm việc thứ hai --\u003e\n\u003c/ol\u003e\n\u003c!-- Thêm bảng ở đây --\u003e","solution":"\u003ch1\u003eKế hoạch\u003c/h1\u003e\n\u003col\u003e\u003cli\u003eĐọc HTML\u003c/li\u003e\u003cli\u003eLàm bài tập\u003c/li\u003e\u003c/ol\u003e\n\u003ctable\u003e\n  \u003ccaption\u003eThời gian\u003c/caption\u003e\n  \u003ctr\u003e\u003cth scope=\"col\"\u003eBài\u003c/th\u003e\u003cth scope=\"col\"\u003ePhút\u003c/th\u003e\u003c/tr\u003e\n  \u003ctr\u003e\u003ctd\u003eHTML\u003c/td\u003e\u003ctd\u003e30\u003c/td\u003e\u003c/tr\u003e\n\u003c/table\u003e","checks":[["Danh sách ol có ít nhất hai li","count:ol li:2"],["Bảng có ô tiêu đề","table th"],["Bảng có ô dữ liệu","table td"]],"hint":"Đặt mỗi mục trong li. Bên trong table, tạo hai tr, một hàng dùng th và một hàng dùng td."},{"title":"Bố cục có ngữ nghĩa","level":"Trung cấp","duration":"30 phút","intro":"HTML ngữ nghĩa giúp trình duyệt và công nghệ hỗ trợ hiểu vai trò của từng vùng nội dung.","concepts":[["Vùng chính","main chứa nội dung chính của trang. Thông thường mỗi trang có một main đang hiển thị."],["Vùng bổ trợ","header và footer có thể thuộc trang hoặc một bài viết. nav dành cho điều hướng quan trọng."],["Nội dung độc lập","article phù hợp với bài viết có thể đứng riêng. section nhóm nội dung theo chủ đề và thường có tiêu đề. div là nhóm chung khi không có thẻ phù hợp hơn."]],"visual":"layout","example":"\u003cheader\u003e\u003ch1\u003eBlog học web\u003c/h1\u003e\u003c/header\u003e\n\u003cnav aria-label=\"Chính\"\u003e\u003ca href=\"#bai-viet\"\u003eBài viết\u003c/a\u003e\u003c/nav\u003e\n\u003cmain id=\"bai-viet\"\u003e\n  \u003carticle\u003e\n    \u003ch2\u003eNgày đầu học HTML\u003c/h2\u003e\n    \u003cp\u003eHôm nay tôi tạo trang đầu tiên.\u003c/p\u003e\n  \u003c/article\u003e\n\u003c/main\u003e\n\u003cfooter\u003e\u003cp\u003e© Blog học web\u003c/p\u003e\u003c/footer\u003e","explanation":["header giới thiệu trang, nav cung cấp đường đi.","main chứa nội dung chính, article là bài viết độc lập.","footer kết thúc vùng trang với thông tin liên quan."],"task":"Dựng khung blog gồm header, nav, main chứa article và footer.","starter":"\u003cheader\u003e\u003ch1\u003eBlog của tôi\u003c/h1\u003e\u003c/header\u003e\n\u003c!-- Thêm nav, main chứa article và footer --\u003e","solution":"\u003cheader\u003e\u003ch1\u003eBlog của tôi\u003c/h1\u003e\u003c/header\u003e\n\u003cnav\u003e\u003ca href=\"#bai\"\u003eBài viết\u003c/a\u003e\u003c/nav\u003e\n\u003cmain id=\"bai\"\u003e\n  \u003carticle\u003e\u003ch2\u003eBài đầu tiên\u003c/h2\u003e\u003cp\u003eNội dung bài viết.\u003c/p\u003e\u003c/article\u003e\n\u003c/main\u003e\n\u003cfooter\u003e\u003cp\u003e© Blog của tôi\u003c/p\u003e\u003c/footer\u003e","checks":[["Có nav","nav"],["Có main chứa article","main article"],["Có footer","footer"]],"hint":"Đặt article trong main. Dùng nav chứa một liên kết và thêm footer ở cuối."},{"title":"Biểu mẫu nhập liệu","level":"Trung cấp","duration":"45 phút","intro":"Form thu thập dữ liệu qua các điều khiển. Trong bài này bạn sẽ tạo biểu mẫu và thử kiểm tra dữ liệu ngay trong trình duyệt.","concepts":[["Nhãn và trường","Dùng label có for trùng với id của input. name là tên trường khi gửi dữ liệu. type=email hỗ trợ kiểm tra định dạng email."],["Ràng buộc","required yêu cầu nhập, minlength đặt độ dài tối thiểu cho một số trường. Trình duyệt có thể hiển thị lỗi khi gửi."],["Gửi dữ liệu","action chỉ địa chỉ nhận, method thường là get hoặc post. Muốn lưu hay gửi thật cần dịch vụ phía máy chủ. Bài tập này chỉ xem trước cục bộ."]],"visual":"form","example":"\u003cform\u003e\n  \u003cp\u003e\u003clabel for=\"ten\"\u003eHọ tên\u003c/label\u003e\u003cbr\u003e\n  \u003cinput id=\"ten\" name=\"ten\" required\u003e\u003c/p\u003e\n  \u003cp\u003e\u003clabel for=\"email\"\u003eEmail\u003c/label\u003e\u003cbr\u003e\n  \u003cinput id=\"email\" name=\"email\" type=\"email\" required\u003e\u003c/p\u003e\n  \u003cbutton type=\"submit\"\u003eGửi thử\u003c/button\u003e\n\u003c/form\u003e","explanation":["for và id giúp nhãn gắn đúng với trường.","required và type=email kích hoạt kiểm tra sẵn có.","Nút submit gửi form. Khung thực hành chặn việc điều hướng khi gửi để bạn thử an toàn."],"task":"Tạo form liên hệ có trường email bắt buộc, ô tin nhắn và nút gửi.","starter":"\u003cform\u003e\n  \u003clabel for=\"email\"\u003eEmail\u003c/label\u003e\n  \u003cinput id=\"email\" name=\"email\" type=\"email\" required\u003e\n  \u003c!-- Thêm nhãn và textarea cho tin nhắn, rồi thêm nút --\u003e\n\u003c/form\u003e","solution":"\u003cform\u003e\n  \u003clabel for=\"email\"\u003eEmail\u003c/label\u003e\n  \u003cinput id=\"email\" name=\"email\" type=\"email\" required\u003e\n  \u003cp\u003e\u003clabel for=\"tin\"\u003eTin nhắn\u003c/label\u003e\n  \u003ctextarea id=\"tin\" name=\"tin\" required\u003e\u003c/textarea\u003e\u003c/p\u003e\n  \u003cbutton type=\"submit\"\u003eGửi thử\u003c/button\u003e\n\u003c/form\u003e","checks":[["Có email bắt buộc","input[type=email][required]"],["Có textarea","textarea"],["Có nút gửi","button[type=submit]"],["Trường email có nhãn liên kết","label[for=email]"]],"hint":"Dùng textarea cho nội dung dài. Nhớ đặt for của label trùng id của trường."},{"title":"Khả năng tiếp cận","level":"Trung cấp","duration":"30 phút","intro":"Trang dễ tiếp cận hỗ trợ nhiều cách sử dụng, bao gồm bàn phím và trình đọc màn hình. Hãy bắt đầu từ HTML đúng ngữ nghĩa.","concepts":[["Bàn phím","Liên kết có href và button tự hỗ trợ thao tác bàn phím. Dùng Tab để di chuyển, Enter để kích hoạt liên kết và nút phù hợp."],["Tên dễ hiểu","Nút cần tên có nghĩa. Trường nhập cần nhãn. Đặt alt phù hợp cho ảnh cung cấp thông tin."],["Ngôn ngữ","Khai báo lang trên html, ví dụ lang=\"vi\". Dùng thứ bậc tiêu đề mạch lạc và giữ dấu hiệu focus khi thêm CSS."]],"visual":"access","example":"\u003ca href=\"#noi-dung\"\u003eChuyển đến nội dung\u003c/a\u003e\n\u003cmain id=\"noi-dung\"\u003e\n  \u003ch1\u003eKhóa học\u003c/h1\u003e\n  \u003cp\u003e\u003clabel for=\"tim\"\u003eTìm bài học\u003c/label\u003e\n  \u003cinput id=\"tim\" name=\"q\" type=\"search\"\u003e\u003c/p\u003e\n  \u003cbutton type=\"button\"\u003eLưu bài học\u003c/button\u003e\n\u003c/main\u003e","explanation":["Liên kết đầu giúp bỏ qua phần điều hướng dài khi đặt ở đầu trang.","main và h1 giúp xác định nội dung chính.","Nút có chữ rõ nghĩa, trường tìm kiếm có nhãn."],"task":"Tạo một vùng main có h1, một trường tìm kiếm có nhãn và một nút có chữ rõ nghĩa.","starter":"\u003cmain\u003e\n  \u003ch1\u003eTìm bài\u003c/h1\u003e\n  \u003c!-- Thêm label, input type search và button --\u003e\n\u003c/main\u003e","solution":"\u003cmain\u003e\n  \u003ch1\u003eTìm bài\u003c/h1\u003e\n  \u003clabel for=\"tim\"\u003eTừ khóa\u003c/label\u003e\n  \u003cinput id=\"tim\" type=\"search\"\u003e\n  \u003cbutton type=\"button\"\u003eTìm kiếm\u003c/button\u003e\n\u003c/main\u003e","checks":[["Có main và h1","main h1"],["Có trường search với id tim","input[type=search]#tim"],["Có nhãn liên kết với tim","label[for=tim]"],["Có nút có nội dung","button"]],"hint":"Dùng \u003clabel for=\"tim\"\u003eTừ khóa\u003c/label\u003e cùng \u003cinput id=\"tim\" type=\"search\"\u003e."},{"title":"HTML kết hợp CSS","level":"Ứng dụng","duration":"35 phút","intro":"CSS mô tả cách trình bày phần tử HTML. Bắt đầu với một khối style trong head để nhìn rõ sự liên hệ giữa cấu trúc và giao diện.","concepts":[["Bộ chọn","p chọn các đoạn văn; .the chọn các phần tử có class the. Một class có thể dùng nhiều lần."],["Quy tắc","Bên trong dấu ngoặc nhọn là các khai báo như color: navy. CSS dùng dấu chấm phẩy giữa các khai báo."],["Tệp riêng","Khi dự án lớn hơn, đặt CSS trong styles.css và nối bằng \u003clink rel=\"stylesheet\" href=\"styles.css\"\u003e trong head."]],"visual":"style","example":"\u003cstyle\u003e\n  .the { border: 2px solid teal; padding: 16px; }\n  .the h2 { color: teal; }\n\u003c/style\u003e\n\u003carticle class=\"the\"\u003e\n  \u003ch2\u003eThẻ bài học\u003c/h2\u003e\n  \u003cp\u003eThực hành HTML mỗi ngày.\u003c/p\u003e\n\u003c/article\u003e","explanation":["class=\"the\" kết nối phần tử với bộ chọn .the.","border tạo đường viền, padding tạo khoảng đệm bên trong.",".the h2 chỉ chọn h2 nằm trong phần tử có class the."],"task":"Tạo một thẻ article có class the, rồi dùng CSS để thêm viền và khoảng đệm.","starter":"\u003cstyle\u003e\n  /* Viết quy tắc .the ở đây */\n\u003c/style\u003e\n\u003carticle class=\"the\"\u003e\n  \u003ch2\u003eGhi chú\u003c/h2\u003e\n  \u003cp\u003eHọc HTML.\u003c/p\u003e\n\u003c/article\u003e","solution":"\u003cstyle\u003e\n  .the { border: 2px solid teal; padding: 16px; }\n\u003c/style\u003e\n\u003carticle class=\"the\"\u003e\n  \u003ch2\u003eGhi chú\u003c/h2\u003e\n  \u003cp\u003eHọc HTML.\u003c/p\u003e\n\u003c/article\u003e","checks":[["Có article class the","article.the"],["Có style chứa quy tắc .the","css:the"]],"hint":"Viết .the { border: 2px solid teal; padding: 16px; } trong style."},{"title":"Bố cục thích ứng","level":"Nâng cao","duration":"40 phút","intro":"Trang thích ứng điều chỉnh theo chiều rộng màn hình. Hãy giữ cấu trúc HTML rõ ràng và dùng CSS để sắp xếp các vùng.","concepts":[["Viewport","Đặt meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" trong head để trang hiển thị đúng trên thiết bị di động."],["Grid","display: grid tạo lưới. grid-template-columns có thể chia thành các cột. Gap tạo khoảng cách giữa các ô."],["Media query","@media (max-width: 600px) áp dụng quy tắc khi khung nhìn hẹp. Thay đổi kích thước khung xem để thử."]],"visual":"responsive","example":"\u003cstyle\u003e\n  .luoi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n  .luoi article { border: 1px solid teal; padding: 12px; }\n  @media (max-width: 600px) {\n    .luoi { grid-template-columns: 1fr; }\n  }\n\u003c/style\u003e\n\u003cdiv class=\"luoi\"\u003e\n  \u003carticle\u003e\u003ch2\u003eBài 1\u003c/h2\u003e\u003cp\u003eThẻ HTML\u003c/p\u003e\u003c/article\u003e\n  \u003carticle\u003e\u003ch2\u003eBài 2\u003c/h2\u003e\u003cp\u003eThuộc tính\u003c/p\u003e\u003c/article\u003e\n\u003c/div\u003e","explanation":["1fr 1fr chia không gian thành hai cột bằng nhau.","Media query chuyển thành một cột khi chiều rộng khung xem không quá 600px.","Trong dự án thật, thêm meta viewport vào head của tài liệu."],"task":"Tạo lưới hai bài viết và chuyển thành một cột khi màn hình hẹp.","starter":"\u003cstyle\u003e\n  .luoi { display: grid; gap: 12px; }\n  /* Thêm số cột và media query */\n\u003c/style\u003e\n\u003cdiv class=\"luoi\"\u003e\n  \u003carticle\u003e\u003ch2\u003eBài 1\u003c/h2\u003e\u003c/article\u003e\n  \u003carticle\u003e\u003ch2\u003eBài 2\u003c/h2\u003e\u003c/article\u003e\n\u003c/div\u003e","solution":"\u003cstyle\u003e\n  .luoi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n  @media (max-width: 600px) {\n    .luoi { grid-template-columns: 1fr; }\n  }\n\u003c/style\u003e\n\u003cdiv class=\"luoi\"\u003e\n  \u003carticle\u003e\u003ch2\u003eBài 1\u003c/h2\u003e\u003c/article\u003e\n  \u003carticle\u003e\u003ch2\u003eBài 2\u003c/h2\u003e\u003c/article\u003e\n\u003c/div\u003e","checks":[["Có lưới chứa article",".luoi article"],["Có CSS khai báo cột và media query","responsive:css"]],"hint":"Thêm grid-template-columns: 1fr 1fr; rồi dùng @media (max-width: 600px)."},{"title":"Tương tác và JavaScript","level":"Nâng cao","duration":"40 phút","intro":"Một số tương tác có sẵn trong HTML. Khi cần hành vi riêng, JavaScript có thể đọc và thay đổi cây phần tử của trang.","concepts":[["Tương tác có sẵn","details và summary tạo vùng mở đóng bằng chuột hoặc bàn phím. Dùng khi cần ẩn hiện nội dung đơn giản."],["DOM","Trình duyệt tạo cây đối tượng từ HTML. document.querySelector tìm phần tử đầu tiên khớp bộ chọn CSS."],["Sự kiện","addEventListener gắn hàm xử lý sự kiện. textContent thay nội dung văn bản của phần tử."]],"visual":"interaction","example":"\u003cdetails\u003e\n  \u003csummary\u003eGợi ý học tập\u003c/summary\u003e\n  \u003cp\u003eHãy thử tự viết lại ví dụ.\u003c/p\u003e\n\u003c/details\u003e\n\u003cbutton id=\"dem\" type=\"button\"\u003eTăng\u003c/button\u003e\n\u003cp id=\"so\"\u003eSố lượt: 0\u003c/p\u003e\n\u003cscript\u003e\n  let soLuot = 0;\n  document.querySelector(\"#dem\").addEventListener(\"click\", function () {\n    soLuot++;\n    document.querySelector(\"#so\").textContent = \"Số lượt: \" + soLuot;\n  });\n\u003c/script\u003e","explanation":["summary là nhãn có thể bấm của details.","Script đặt sau các phần tử để tìm thấy chúng khi chạy.","Mỗi lần bấm nút, biến tăng và đoạn văn được cập nhật."],"task":"Tạo một vùng hỏi đáp mở đóng và một nút thay đổi nội dung đoạn văn bằng JavaScript.","starter":"\u003cdetails\u003e\n  \u003csummary\u003eCâu hỏi\u003c/summary\u003e\n  \u003cp\u003eHTML là gì?\u003c/p\u003e\n\u003c/details\u003e\n\u003cbutton id=\"doi\" type=\"button\"\u003eĐổi chữ\u003c/button\u003e\n\u003cp id=\"chu\"\u003eXin chào\u003c/p\u003e\n\u003cscript\u003e\n  // Gắn sự kiện click cho nút doi\n\u003c/script\u003e","solution":"\u003cdetails\u003e\n  \u003csummary\u003eCâu hỏi\u003c/summary\u003e\n  \u003cp\u003eHTML là ngôn ngữ đánh dấu.\u003c/p\u003e\n\u003c/details\u003e\n\u003cbutton id=\"doi\" type=\"button\"\u003eĐổi chữ\u003c/button\u003e\n\u003cp id=\"chu\"\u003eXin chào\u003c/p\u003e\n\u003cscript\u003e\n  document.querySelector(\"#doi\").addEventListener(\"click\", function () {\n    document.querySelector(\"#chu\").textContent = \"Tôi đang học HTML!\";\n  });\n\u003c/script\u003e","checks":[["Có details và summary","details summary"],["Có nút id doi và đoạn id chu","#doi|#chu"],["Có script","script"]],"hint":"Dùng document.querySelector(\"#doi\").addEventListener(\"click\", function () { ... });"},{"title":"Tài liệu HTML hoàn chỉnh","level":"Nâng cao","duration":"35 phút","intro":"Một trang hoàn chỉnh cần thông tin tài liệu, cấu trúc rõ ràng và tài nguyên phù hợp. Kiểm tra từng trang khi ghép thành website nhiều tệp.","concepts":[["Thông tin trong head","title mô tả riêng từng trang. meta charset đặt UTF-8; meta description tóm tắt nội dung. Đặt charset gần đầu head."],["Đường dẫn","about.html trỏ đến tệp cùng thư mục, images/anh.jpg trỏ vào thư mục con. Dùng đường dẫn tương đối để thử khi mở tệp cục bộ."],["Ảnh và nội dung đa phương tiện","picture cho phép chọn nguồn ảnh theo điều kiện; img là phương án mặc định. Với video có lời thoại, cân nhắc track phụ đề. Dùng width và height phù hợp cho ảnh để dành chỗ khi tải."]],"visual":"document","example":"\u003c!doctype html\u003e\n\u003chtml lang=\"vi\"\u003e\n\u003chead\u003e\n  \u003cmeta charset=\"utf-8\"\u003e\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\n  \u003cmeta name=\"description\" content=\"Nhật ký học HTML của tôi\"\u003e\n  \u003ctitle\u003eNhật ký học HTML\u003c/title\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n  \u003cheader\u003e\u003ch1\u003eNhật ký học HTML\u003c/h1\u003e\u003c/header\u003e\n  \u003cmain\u003e\u003cp\u003eNgày đầu tiên.\u003c/p\u003e\u003c/main\u003e\n\u003c/body\u003e\n\u003c/html\u003e","explanation":["lang giúp xác định ngôn ngữ tài liệu.","Viewport hỗ trợ bố cục trên thiết bị nhỏ.","Description là bản tóm tắt trang; title hiển thị trên tab."],"task":"Tạo tài liệu HTML đầy đủ bằng tiếng Việt có title, viewport và vùng main.","starter":"\u003c!doctype html\u003e\n\u003chtml\u003e\n\u003chead\u003e\n  \u003cmeta charset=\"utf-8\"\u003e\n  \u003ctitle\u003eTrang mới\u003c/title\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n  \u003ch1\u003eTrang mới\u003c/h1\u003e\n\u003c/body\u003e\n\u003c/html\u003e","solution":"\u003c!doctype html\u003e\n\u003chtml lang=\"vi\"\u003e\n\u003chead\u003e\n  \u003cmeta charset=\"utf-8\"\u003e\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\n  \u003ctitle\u003eTrang mới\u003c/title\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n  \u003cmain\u003e\u003ch1\u003eTrang mới\u003c/h1\u003e\u003c/main\u003e\n\u003c/body\u003e\n\u003c/html\u003e","checks":[["HTML khai báo tiếng Việt","html[lang=vi]"],["Có meta viewport","meta[name=viewport]"],["Có title","title"],["Có main chứa h1","main h1"]],"hint":"Thêm lang=\"vi\" vào html, meta viewport trong head và main trong body."},{"title":"Biểu mẫu nâng cao","level":"Nâng cao","duration":"35 phút","intro":"Khi biểu mẫu có nhiều lựa chọn, hãy nhóm các điều khiển theo câu hỏi và dùng kiểu nhập phù hợp.","concepts":[["Nhóm lựa chọn","fieldset nhóm các trường liên quan, legend đặt tên nhóm. Các radio có cùng name trong một nhóm cho phép chọn một giá trị."],["Danh sách chọn","select chứa option. Thuộc tính value của option là giá trị được gửi; nhãn hiển thị nằm giữa hai thẻ."],["Dữ liệu gửi","Checkbox chỉ được gửi khi được chọn. Các trường cần name để có mặt trong dữ liệu gửi. Thử required trên trường bắt buộc."]],"visual":"form","example":"\u003cform\u003e\n  \u003cfieldset\u003e\n    \u003clegend\u003eHình thức học\u003c/legend\u003e\n    \u003clabel\u003e\u003cinput type=\"radio\" name=\"hinh-thuc\" value=\"online\" required\u003e Trực tuyến\u003c/label\u003e\n    \u003clabel\u003e\u003cinput type=\"radio\" name=\"hinh-thuc\" value=\"offline\"\u003e Trực tiếp\u003c/label\u003e\n  \u003c/fieldset\u003e\n  \u003cp\u003e\u003clabel for=\"cap\"\u003eCấp độ\u003c/label\u003e\n    \u003cselect id=\"cap\" name=\"cap\"\u003e\n      \u003coption value=\"co-ban\"\u003eCơ bản\u003c/option\u003e\n      \u003coption value=\"nang-cao\"\u003eNâng cao\u003c/option\u003e\n    \u003c/select\u003e\n  \u003c/p\u003e\n  \u003cbutton type=\"submit\"\u003eGửi thử\u003c/button\u003e\n\u003c/form\u003e","explanation":["legend mô tả câu hỏi chung cho nhóm radio.","Hai radio có cùng name để chọn một hình thức.","select gửi giá trị của option đang chọn."],"task":"Tạo form chọn hình thức học với hai radio cùng name, một select và nút gửi.","starter":"\u003cform\u003e\n  \u003cfieldset\u003e\n    \u003clegend\u003eHình thức học\u003c/legend\u003e\n    \u003c!-- Thêm hai radio có nhãn --\u003e\n  \u003c/fieldset\u003e\n  \u003c!-- Thêm select và nút gửi --\u003e\n\u003c/form\u003e","solution":"\u003cform\u003e\n  \u003cfieldset\u003e\n    \u003clegend\u003eHình thức học\u003c/legend\u003e\n    \u003clabel\u003e\u003cinput type=\"radio\" name=\"hinh-thuc\" value=\"online\" required\u003e Trực tuyến\u003c/label\u003e\n    \u003clabel\u003e\u003cinput type=\"radio\" name=\"hinh-thuc\" value=\"offline\"\u003e Trực tiếp\u003c/label\u003e\n  \u003c/fieldset\u003e\n  \u003clabel for=\"cap\"\u003eCấp độ\u003c/label\u003e\n  \u003cselect id=\"cap\" name=\"cap\"\u003e\n    \u003coption value=\"co-ban\"\u003eCơ bản\u003c/option\u003e\n    \u003coption value=\"nang-cao\"\u003eNâng cao\u003c/option\u003e\n  \u003c/select\u003e\n  \u003cbutton type=\"submit\"\u003eGửi thử\u003c/button\u003e\n\u003c/form\u003e","checks":[["Có nhóm fieldset và legend","fieldset legend"],["Có ít nhất hai radio","count:input[type=radio]:2"],["Có select và option","select option"],["Có nút gửi","button[type=submit]"]],"hint":"Đặt cùng name cho hai input type=\"radio\" và dùng option bên trong select."},{"title":"Ảnh thích ứng và nội dung đa phương tiện","level":"Nâng cao","duration":"30 phút","intro":"Dùng figure và figcaption để nhóm hình với chú thích. picture cho phép trình duyệt chọn nguồn ảnh theo điều kiện.","concepts":[["Chú thích","figure chứa nội dung minh họa có thể đứng riêng. figcaption là chú thích của nhóm, còn alt mô tả ảnh cho người không nhìn thấy ảnh."],["Nguồn ảnh","picture chứa source với media và srcset, sau đó luôn có img làm phương án mặc định. Trong dự án thật, srcset có thể trỏ đến ảnh ở thư mục images."],["Âm thanh và video","audio và video có controls để người dùng điều khiển. video có thể chứa track kind=\"captions\" trỏ đến tệp phụ đề WebVTT."]],"visual":"media","example":"\u003cfigure\u003e\n  \u003cpicture\u003e\n    \u003csource media=\"(min-width: 600px)\" srcset=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22180%22%20viewBox%3D%220%200%20180%2090%22%3E%3Crect%20width%3D%22360%22%20height%3D%22180%22%20fill%3D%22%23d5eeea%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2222%22%20r%3D%2212%22%20fill%3D%22%23f0b94e%22%2F%3E%3Cpath%20d%3D%22M0%2090L55%2024L105%2090Z%22%20fill%3D%22%2308736c%22%2F%3E%3Cpath%20d%3D%22M65%2090L125%2038L180%2090Z%22%20fill%3D%22%234b9b8c%22%2F%3E%3C%2Fsvg%3E\"\u003e\n    \u003cimg src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%2290%22%20viewBox%3D%220%200%20180%2090%22%3E%3Crect%20width%3D%22180%22%20height%3D%2290%22%20fill%3D%22%23d5eeea%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2222%22%20r%3D%2212%22%20fill%3D%22%23f0b94e%22%2F%3E%3Cpath%20d%3D%22M0%2090L55%2024L105%2090Z%22%20fill%3D%22%2308736c%22%2F%3E%3Cpath%20d%3D%22M65%2090L125%2038L180%2090Z%22%20fill%3D%22%234b9b8c%22%2F%3E%3C%2Fsvg%3E\" alt=\"Hai ngọn núi dưới mặt trời\" width=\"180\" height=\"90\"\u003e\n  \u003c/picture\u003e\n  \u003cfigcaption\u003ePhong cảnh núi\u003c/figcaption\u003e\n\u003c/figure\u003e","explanation":["source được xét khi khung nhìn rộng từ 600 px. Thử nút mở rộng và thu hẹp khung thực hành.","Ví dụ dùng ảnh SVG nhúng để mở ngoại tuyến. Khi làm dự án, thay bằng đường dẫn ảnh của bạn.","Ví dụ đường dẫn video cục bộ là \u003cvideo controls src=\"clip.mp4\"\u003e. Thêm track nếu có tệp phụ đề."],"task":"Tạo figure chứa picture, một img có alt và figcaption. Sau đó thử thay nguồn ảnh bằng tệp của bạn khi làm trên máy.","starter":"\u003cfigure\u003e\n  \u003c!-- Thêm picture và img có alt --\u003e\n  \u003cfigcaption\u003ePhong cảnh núi\u003c/figcaption\u003e\n\u003c/figure\u003e","solution":"\u003cfigure\u003e\n  \u003cpicture\u003e\n    \u003csource media=\"(min-width: 600px)\" srcset=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%22180%22%20viewBox%3D%220%200%20180%2090%22%3E%3Crect%20width%3D%22360%22%20height%3D%22180%22%20fill%3D%22%23d5eeea%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2222%22%20r%3D%2212%22%20fill%3D%22%23f0b94e%22%2F%3E%3Cpath%20d%3D%22M0%2090L55%2024L105%2090Z%22%20fill%3D%22%2308736c%22%2F%3E%3Cpath%20d%3D%22M65%2090L125%2038L180%2090Z%22%20fill%3D%22%234b9b8c%22%2F%3E%3C%2Fsvg%3E\"\u003e\n    \u003cimg src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%2290%22%20viewBox%3D%220%200%20180%2090%22%3E%3Crect%20width%3D%22180%22%20height%3D%2290%22%20fill%3D%22%23d5eeea%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2222%22%20r%3D%2212%22%20fill%3D%22%23f0b94e%22%2F%3E%3Cpath%20d%3D%22M0%2090L55%2024L105%2090Z%22%20fill%3D%22%2308736c%22%2F%3E%3Cpath%20d%3D%22M65%2090L125%2038L180%2090Z%22%20fill%3D%22%234b9b8c%22%2F%3E%3C%2Fsvg%3E\" alt=\"Hai ngọn núi dưới mặt trời\" width=\"180\" height=\"90\"\u003e\n  \u003c/picture\u003e\n  \u003cfigcaption\u003ePhong cảnh núi\u003c/figcaption\u003e\n\u003c/figure\u003e","checks":[["Có figure và figcaption","figure figcaption"],["Có picture chứa img có alt","picture img[alt]"],["Có source với media và srcset","picture source[media][srcset]"]],"hint":"Đặt source trước img trong picture. Dùng src và alt cho img."},{"title":"Thành phần HTML tương tác","level":"Nâng cao","duration":"35 phút","intro":"HTML có các phần tử tương tác sẵn và cơ chế tái sử dụng nội dung. Kết hợp chúng với một ít JavaScript để xây thành phần nhỏ.","concepts":[["Hộp thoại","dialog chứa nội dung hộp thoại. Gọi showModal() để mở hộp thoại dạng modal và close() để đóng."],["Mẫu nội dung","template chứa một mảnh HTML không hiển thị ngay. Dùng template.content.cloneNode(true) để tạo bản sao đưa vào trang."],["Dữ liệu riêng","Thuộc tính data-* lưu dữ liệu gắn với phần tử. Ví dụ data-ten được JavaScript đọc qua element.dataset.ten."]],"visual":"native","example":"\u003cbutton id=\"mo\" type=\"button\" data-ten=\"Bài HTML\"\u003eMở ghi chú\u003c/button\u003e\n\u003cdialog id=\"hop\" aria-labelledby=\"tieu-de\"\u003e\n  \u003cdiv id=\"noi-dung\"\u003e\u003c/div\u003e\n  \u003cbutton id=\"dong\" type=\"button\"\u003eĐóng\u003c/button\u003e\n\u003c/dialog\u003e\n\u003ctemplate id=\"mau\"\u003e\n  \u003ch2 id=\"tieu-de\"\u003eGhi chú\u003c/h2\u003e\n  \u003cp\u003eĐọc lại ví dụ và thử sửa mã.\u003c/p\u003e\n\u003c/template\u003e\n\u003cscript\u003e\n  const hop = document.querySelector(\"#hop\");\n  const mau = document.querySelector(\"#mau\");\n  document.querySelector(\"#mo\").addEventListener(\"click\", function () {\n    const noiDung = document.querySelector(\"#noi-dung\");\n    noiDung.replaceChildren(mau.content.cloneNode(true));\n    noiDung.querySelector(\"h2\").textContent = this.dataset.ten;\n    hop.showModal();\n  });\n  document.querySelector(\"#dong\").addEventListener(\"click\", function () {\n    hop.close();\n  });\n\u003c/script\u003e","explanation":["template không hiển thị cho đến khi nội dung được sao chép vào trang.","data-ten cung cấp tiêu đề cho hộp thoại qua dataset.ten.","Thử bấm Mở ghi chú, rồi Đóng hoặc nhấn Escape."],"task":"Tạo một dialog có tiêu đề, nút mở và nút đóng. Dùng template để đưa tiêu đề vào dialog khi mở.","starter":"\u003cbutton id=\"mo\" type=\"button\"\u003eMở\u003c/button\u003e\n\u003cdialog id=\"hop\" aria-labelledby=\"tieu-de\"\u003e\n  \u003cdiv id=\"noi-dung\"\u003e\u003c/div\u003e\n  \u003cbutton id=\"dong\" type=\"button\"\u003eĐóng\u003c/button\u003e\n\u003c/dialog\u003e\n\u003c!-- Thêm template và script --\u003e\n","solution":"\u003cbutton id=\"mo\" type=\"button\"\u003eMở\u003c/button\u003e\n\u003cdialog id=\"hop\" aria-labelledby=\"tieu-de\"\u003e\n  \u003cdiv id=\"noi-dung\"\u003e\u003c/div\u003e\n  \u003cbutton id=\"dong\" type=\"button\"\u003eĐóng\u003c/button\u003e\n\u003c/dialog\u003e\n\u003ctemplate id=\"mau\"\u003e\u003ch2 id=\"tieu-de\"\u003eGhi chú\u003c/h2\u003e\u003c/template\u003e\n\u003cscript\u003e\n  const hop = document.querySelector(\"#hop\");\n  document.querySelector(\"#mo\").addEventListener(\"click\", function () {\n    const mau = document.querySelector(\"#mau\");\n    document.querySelector(\"#noi-dung\").replaceChildren(mau.content.cloneNode(true));\n    hop.showModal();\n  });\n  document.querySelector(\"#dong\").addEventListener(\"click\", function () {\n    hop.close();\n  });\n\u003c/script\u003e","checks":[["Có dialog và nút mở","dialog|#mo"],["Có template chứa tiêu đề","template"],["Có nút đóng","dialog #dong"],["Có script","script"]],"hint":"Trong sự kiện click, sao chép nội dung template vào #noi-dung rồi gọi hop.showModal()."},{"title":"Dự án 1 · Trang giới thiệu","level":"Dự án","duration":"60 phút","intro":"Ghép kiến thức thành trang giới thiệu cá nhân. Bắt đầu bằng cấu trúc, thêm nội dung thật của bạn rồi chỉnh giao diện.","concepts":[["Bước 1 · Khung trang","Tạo header, nav, main và footer. Đặt tiêu đề trang và ngôn ngữ trong tài liệu đầy đủ."],["Bước 2 · Nội dung","Trong main, tạo các section Giới thiệu và Kỹ năng. Dùng danh sách cho kỹ năng và liên kết nội trang cho nav."],["Bước 3 · Hoàn thiện","Thêm CSS cho khoảng cách và màu chữ. Thử Tab qua liên kết, kiểm tra tiêu đề và xem ở chiều rộng hẹp."]],"visual":"project","example":"\u003c!doctype html\u003e\n\u003chtml lang=\"vi\"\u003e\n\u003chead\u003e\n  \u003cmeta charset=\"utf-8\"\u003e\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\n  \u003ctitle\u003eHồ sơ cá nhân\u003c/title\u003e\n  \u003cstyle\u003e\n    body { font-family: system-ui, sans-serif; max-width: 760px;\n      margin: 0 auto; padding: 20px; line-height: 1.6; color: #18343b; }\n    header, footer { background: #e0f2ef; padding: 16px; }\n    nav { padding: 12px 0; }\n    section { border: 1px solid #b9d6d1; border-radius: 10px;\n      padding: 16px; margin: 12px 0; }\n    a { color: #086b69; }\n    @media (max-width: 480px) { body { padding: 10px; } }\n  \u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003cheader\u003e\u003ch1\u003eHồ sơ của Minh\u003c/h1\u003e\u003c/header\u003e\n\u003cnav aria-label=\"Chính\"\u003e\u003ca href=\"#ky-nang\"\u003eKỹ năng\u003c/a\u003e\u003c/nav\u003e\n\u003cmain\u003e\n  \u003csection\u003e\u003ch2\u003eGiới thiệu\u003c/h2\u003e\u003cp\u003eTôi đang học phát triển web.\u003c/p\u003e\u003c/section\u003e\n  \u003csection id=\"ky-nang\"\u003e\u003ch2\u003eKỹ năng\u003c/h2\u003e\u003cul\u003e\u003cli\u003eHTML\u003c/li\u003e\u003c/ul\u003e\u003c/section\u003e\n\u003c/main\u003e\n\u003cfooter\u003e\u003cp\u003eHồ sơ cá nhân\u003c/p\u003e\u003c/footer\u003e\n\u003c/body\u003e\n\u003c/html\u003e","explanation":["Nav dẫn đến section có id ky-nang.","Mỗi section có tiêu đề mô tả.","Có thể mở rộng bằng ảnh có alt và CSS trong bài 8."],"task":"Hoàn thiện trang hồ sơ với nav, main chứa hai section, danh sách kỹ năng và footer.","starter":"\u003c!doctype html\u003e\n\u003chtml lang=\"vi\"\u003e\n\u003chead\u003e\n  \u003cmeta charset=\"utf-8\"\u003e\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\n  \u003ctitle\u003eHồ sơ cá nhân\u003c/title\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003cheader\u003e\u003ch1\u003eHồ sơ của tôi\u003c/h1\u003e\u003c/header\u003e\n\u003c!-- Thêm nav, main và footer --\u003e\n\u003c/body\u003e\n\u003c/html\u003e","solution":"\u003c!doctype html\u003e\n\u003chtml lang=\"vi\"\u003e\n\u003chead\u003e\n  \u003cmeta charset=\"utf-8\"\u003e\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\n  \u003ctitle\u003eHồ sơ cá nhân\u003c/title\u003e\n  \u003cstyle\u003e\n    body { font-family: system-ui, sans-serif; max-width: 760px;\n      margin: 0 auto; padding: 20px; line-height: 1.6; color: #18343b; }\n    header, footer { background: #e0f2ef; padding: 16px; }\n    nav { padding: 12px 0; }\n    section { border: 1px solid #b9d6d1; border-radius: 10px;\n      padding: 16px; margin: 12px 0; }\n    a { color: #086b69; }\n    @media (max-width: 480px) { body { padding: 10px; } }\n  \u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003cheader\u003e\u003ch1\u003eHồ sơ của tôi\u003c/h1\u003e\u003c/header\u003e\n\u003cnav\u003e\u003ca href=\"#ky-nang\"\u003eKỹ năng\u003c/a\u003e\u003c/nav\u003e\n\u003cmain\u003e\n  \u003csection\u003e\u003ch2\u003eGiới thiệu\u003c/h2\u003e\u003cp\u003eTôi đang học HTML.\u003c/p\u003e\u003c/section\u003e\n  \u003csection id=\"ky-nang\"\u003e\u003ch2\u003eKỹ năng\u003c/h2\u003e\u003cul\u003e\u003cli\u003eHTML\u003c/li\u003e\u003c/ul\u003e\u003c/section\u003e\n\u003c/main\u003e\n\u003cfooter\u003e\u003cp\u003eHồ sơ cá nhân\u003c/p\u003e\u003c/footer\u003e\n\u003c/body\u003e\n\u003c/html\u003e","checks":[["Có nav liên kết kỹ năng","nav a[href='#ky-nang']"],["Có đích kỹ năng","#ky-nang"],["Có main và section","main section"],["Có danh sách kỹ năng","ul li"],["Có footer","footer"]],"hint":"Tạo hai section trong main. Đặt id ky-nang trên section kỹ năng.","extra":["Lưu mã bằng nút Lưu mã thành tệp, đổi tên thành index.html và mở bằng trình duyệt.","Tạo about.html cùng thư mục. Sao chép khung tài liệu từ index.html, đổi title và nội dung. Thêm liên kết href=\"about.html\" ở trang đầu và href=\"index.html\" ở trang giới thiệu.","Tách phần trong style thành styles.css, rồi đặt link rel=\"stylesheet\" href=\"styles.css\" trong head của cả hai trang. Mở lại từng trang để kiểm tra."]},{"title":"Dự án 2 · Trang sự kiện","level":"Dự án","duration":"75 phút","intro":"Xây trang thông tin sự kiện có lịch trình và form đăng ký thử. Chia nội dung thành các vùng để người đọc tìm thông tin nhanh.","concepts":[["Bước 1 · Thông tin","Dùng h1 cho tên sự kiện, p cho mô tả và time với datetime cho ngày. Tạo danh sách hoặc bảng cho lịch trình."],["Bước 2 · Đăng ký","Tạo form có nhãn cho tên và email, name cho mỗi trường, required khi cần và nút submit."],["Bước 3 · Kiểm tra","Dùng CSS để bố trí hai vùng trên màn hình rộng. Form trong bài chỉ kiểm tra ở trình duyệt. Để nhận đăng ký thật, cần kết nối máy chủ."]],"visual":"project","example":"\u003c!doctype html\u003e\n\u003chtml lang=\"vi\"\u003e\n\u003chead\u003e\n  \u003cmeta charset=\"utf-8\"\u003e\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\n  \u003ctitle\u003eNgày hội học web\u003c/title\u003e\n  \u003cstyle\u003e\n    body { font-family: system-ui, sans-serif; max-width: 760px;\n      margin: 0 auto; padding: 20px; line-height: 1.6; color: #18343b; }\n    header, footer { background: #e0f2ef; padding: 16px; }\n    nav { padding: 12px 0; }\n    section { border: 1px solid #b9d6d1; border-radius: 10px;\n      padding: 16px; margin: 12px 0; }\n    a { color: #086b69; }\n    @media (max-width: 480px) { body { padding: 10px; } }\n  \u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003cmain\u003e\n  \u003ch1\u003eBuổi học HTML\u003c/h1\u003e\n  \u003cp\u003e\u003ctime datetime=\"2027-05-10\"\u003e10/05/2027\u003c/time\u003e\u003c/p\u003e\n  \u003csection\u003e\u003ch2\u003eLịch trình\u003c/h2\u003e\u003col\u003e\u003cli\u003eGiới thiệu\u003c/li\u003e\u003cli\u003eThực hành\u003c/li\u003e\u003c/ol\u003e\u003c/section\u003e\n  \u003csection\u003e\u003ch2\u003eĐăng ký\u003c/h2\u003e\n    \u003cform\u003e\n      \u003clabel for=\"mail\"\u003eEmail\u003c/label\u003e\n      \u003cinput id=\"mail\" name=\"email\" type=\"email\" required\u003e\n      \u003cbutton type=\"submit\"\u003eĐăng ký thử\u003c/button\u003e\n    \u003c/form\u003e\n  \u003c/section\u003e\n\u003c/main\u003e\n\u003c/body\u003e\n\u003c/html\u003e","explanation":["time có datetime theo định dạng ngày ISO.","ol thể hiện thứ tự của lịch trình.","Form có nhãn email và nút gửi thử."],"task":"Tạo trang sự kiện có h1, time, lịch trình dạng ol và form email bắt buộc.","starter":"\u003c!doctype html\u003e\n\u003chtml lang=\"vi\"\u003e\n\u003chead\u003e\n  \u003cmeta charset=\"utf-8\"\u003e\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\n  \u003ctitle\u003eNgày hội học web\u003c/title\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003cmain\u003e\n  \u003ch1\u003eNgày hội học web\u003c/h1\u003e\n  \u003c!-- Thêm ngày, lịch trình và form --\u003e\n\u003c/main\u003e\n\u003c/body\u003e\n\u003c/html\u003e","solution":"\u003c!doctype html\u003e\n\u003chtml lang=\"vi\"\u003e\n\u003chead\u003e\n  \u003cmeta charset=\"utf-8\"\u003e\n  \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\"\u003e\n  \u003ctitle\u003eNgày hội học web\u003c/title\u003e\n  \u003cstyle\u003e\n    body { font-family: system-ui, sans-serif; max-width: 760px;\n      margin: 0 auto; padding: 20px; line-height: 1.6; color: #18343b; }\n    header, footer { background: #e0f2ef; padding: 16px; }\n    nav { padding: 12px 0; }\n    section { border: 1px solid #b9d6d1; border-radius: 10px;\n      padding: 16px; margin: 12px 0; }\n    a { color: #086b69; }\n    @media (max-width: 480px) { body { padding: 10px; } }\n  \u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003cmain\u003e\n  \u003ch1\u003eNgày hội học web\u003c/h1\u003e\n  \u003cp\u003e\u003ctime datetime=\"2027-05-10\"\u003e10/05/2027\u003c/time\u003e\u003c/p\u003e\n  \u003csection\u003e\u003ch2\u003eLịch trình\u003c/h2\u003e\u003col\u003e\u003cli\u003eGiới thiệu\u003c/li\u003e\u003cli\u003eThực hành\u003c/li\u003e\u003c/ol\u003e\u003c/section\u003e\n  \u003cform\u003e\n    \u003clabel for=\"mail\"\u003eEmail\u003c/label\u003e\n    \u003cinput id=\"mail\" name=\"email\" type=\"email\" required\u003e\n    \u003cbutton type=\"submit\"\u003eĐăng ký thử\u003c/button\u003e\n  \u003c/form\u003e\n\u003c/main\u003e\n\u003c/body\u003e\n\u003c/html\u003e","checks":[["Có time với datetime","time[datetime]"],["Có lịch trình ol","ol li"],["Có email bắt buộc","form input[type=email][required]"],["Có nhãn và nút gửi","form button[type=submit]|form label"]],"hint":"Dùng time datetime=\"2027-05-10\", ol cho lịch trình và input type=\"email\" required.","extra":["Thử gửi khi email trống hoặc sai định dạng, sau đó nhập email hợp lệ.","Thêm một nhóm lựa chọn bằng fieldset, legend và các input type=\"radio\" có cùng name. Mỗi lựa chọn có label riêng.","Mở rộng khung xem trước, thử độ rộng 360 px và kiểm tra thứ tự thao tác bằng phím Tab. Việc nhận đăng ký thật cần một dịch vụ phía máy chủ."]}]</script>
+  <script>(function () {
+  "use strict";
+  const lessons = JSON.parse(document.getElementById("course-data").textContent);
+  const byId = function (id) { return document.getElementById(id); };
+  const nav = byId("chapter-nav");
+  const content = byId("chapter-content");
+  const groups = {0:"Nền tảng",4:"Ngữ nghĩa",7:"Ứng dụng",14:"Dự án"};
+  const storeKey = "hoc-html-thuc-chien-v1";
+  let state = {done:[], drafts:{}};
+  try {
+    const saved = JSON.parse(localStorage.getItem(storeKey) || "null");
+    if (saved && Array.isArray(saved.done) && saved.drafts && typeof saved.drafts === "object") state = saved;
+  } catch (error) {}
+  function save() {
+    try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch (error) {}
+  }
+  function escapeHTML(value) {
+    return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function node(label, extra) { return '<span class="node ' + (extra || "") + '">' + label + '</span>'; }
+  function arrow() { return '<span class="arrow" aria-hidden="true">→</span>'; }
+  function nest(label, inside) { return '<div class="nest"><span>' + label + '</span>' + inside + '</div>'; }
+  function row(items) { return '<div class="row">' + items.join("") + '</div>'; }
+  const visuals = {
+    browser: [node("Mã HTML","dark") + arrow() + '<div class="window"><div class="window-bar">◉ &nbsp; Trang đầu tiên</div><div class="window-body"><strong>Xin chào!</strong>Đây là trang web đầu tiên của tôi.</div></div>', "Trình duyệt chuyển mã thành nội dung hiển thị."],
+    tree: [nest("section", row([node("h2"),nest("p",node("strong","warm"))])), "Cây phần tử cho thấy quan hệ cha và con."],
+    links: [node("a · href=#lien-he","dark") + arrow() + node("h2 · id=lien-he"), "Liên kết nội trang tìm phần tử có id tương ứng."],
+    table: ['<table class="mini-table"><caption>Dữ liệu theo hàng và cột</caption><tr><th scope="col">Bài</th><th scope="col">Phút</th></tr><tr><td>Thẻ</td><td>20</td></tr></table>', "th đặt tên cột, td chứa dữ liệu."],
+    layout: ['<div class="stack">' + node("header","dark") + node("nav") + nest("main",node("article","warm")) + node("footer") + '</div>', "Các vùng mang ý nghĩa riêng trong tài liệu."],
+    form: [node("label · for=email") + arrow() + node("input · id=email","dark") + arrow() + node("button · submit","warm"), "Nhãn liên kết với trường qua for và id."],
+    access: [node("Tab","dark") + arrow() + node("Liên kết") + arrow() + node("Trường nhập") + arrow() + node("Nút"), "Thứ tự thao tác bàn phím nên đi theo thứ tự nội dung."],
+    style: [node("class=the","dark") + arrow() + node(".the { padding: 16px }") + arrow() + '<div class="nest">Viền<div class="node warm">Nội dung</div></div>', "Bộ chọn CSS áp dụng quy tắc cho phần tử phù hợp."],
+    responsive: ['<div class="branch">' + nest("Rộng",row([node("Bài 1"),node("Bài 2")])) + '</div>' + arrow() + nest("Hẹp",'<div class="stack">' + node("Bài 1") + node("Bài 2") + '</div>'), "Media query thay đổi số cột theo chiều rộng."],
+    interaction: [node("Bấm nút","dark") + arrow() + node("Sự kiện click") + arrow() + node("Đổi textContent","warm"), "JavaScript xử lý sự kiện và cập nhật phần tử."],
+    document: [nest("html",row([nest("head",node("title · meta")),nest("body",node("main"))])), "Tài liệu gồm phần thông tin và phần nội dung."],
+    media: [node("picture","dark") + arrow() + nest("Nguồn ảnh",row([node("source · media"),node("img · alt")])), "Trình duyệt chọn source phù hợp hoặc dùng img mặc định."],
+    native: [node("Nút mở","dark") + arrow() + node("Sao chép template") + arrow() + nest("dialog",node("Nút đóng","warm")), "Nội dung mẫu được đưa vào hộp thoại trước khi mở."],
+    project: [node("Cấu trúc","dark") + arrow() + node("Nội dung") + arrow() + node("Kiểm tra","warm"), "Thực hiện từng bước rồi đối chiếu với mục tiêu."]
+  };
+  function diagram(kind) {
+    const item = visuals[kind];
+    return '<div class="visual"><div class="diagram">' + item[0] + '</div><p class="diagram-caption">' + item[1] + '</p></div>';
+  }
+  function previewGuard() {
+    document.addEventListener("submit", function (event) {
+      event.preventDefault();
+      let message = document.getElementById("practice-message");
+      if (!message) {
+        message = document.createElement("p");
+        message.id = "practice-message";
+        message.setAttribute("role","status");
+        document.body.appendChild(message);
+      }
+      message.textContent = "Đã kiểm tra biểu mẫu trong khung thực hành.";
+    }, true);
+  }
+  function showPreview(frame, source) {
+    const doc = new DOMParser().parseFromString(source, "text/html");
+    const policy = doc.createElement("meta");
+    policy.httpEquiv = "Content-Security-Policy";
+    policy.content = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; font-src data:; form-action 'none';";
+    const guard = doc.createElement("script");
+    guard.textContent = "(" + previewGuard.toString() + ")();";
+    doc.head.prepend(policy, guard);
+    frame.srcdoc = "<!doctype html>" + doc.documentElement.outerHTML;
+  }
+  function checkRule(doc, rule) {
+    if (rule === "css:the") return Array.from(doc.querySelectorAll("style")).some(function (s) { return /\.the\s*\{[^}]*\}/.test(s.textContent); });
+    if (rule === "responsive:css") {
+      const css = Array.from(doc.querySelectorAll("style")).map(function (s) { return s.textContent; }).join("\n");
+      return /grid-template-columns\s*:/.test(css) && /@media\b/.test(css);
+    }
+    if (rule.indexOf("count:") === 0) {
+      const parts = rule.split(":");
+      return doc.querySelectorAll(parts[1]).length >= Number(parts[2]);
+    }
+    return rule.split("|").every(function (selector) {
+      const el = doc.querySelector(selector);
+      if (!el) return false;
+      if (/^(h[1-6]|p|title|button)$/.test(selector)) return Boolean(el.textContent.trim());
+      return true;
+    });
+  }
+  let current = 0;
+  let timer;
+  let dirty = false;
+  function updateNav() {
+    const done = new Set(state.done.filter(function (n) { return Number.isInteger(n) && n >= 0 && n < lessons.length; }));
+    const percent = Math.round(done.size / lessons.length * 100);
+    byId("progress-text").textContent = done.size + " / " + lessons.length;
+    byId("progress-fill").style.width = percent + "%";
+    document.querySelector(".progress-track").setAttribute("aria-valuenow", percent);
+    nav.innerHTML = "";
+    const term = byId("search").value.trim().toLocaleLowerCase("vi");
+    lessons.forEach(function (lesson, index) {
+      if (term && !(lesson.title + " " + lesson.level).toLocaleLowerCase("vi").includes(term)) return;
+      if (groups[index]) {
+        const group = document.createElement("div");
+        group.className = "nav-group"; group.textContent = groups[index]; nav.appendChild(group);
+      }
+      const button = document.createElement("button");
+      button.type = "button"; button.className = "nav-item";
+      if (index === current) button.setAttribute("aria-current","page");
+      button.innerHTML = '<span class="num">' + (done.has(index) ? "✓" : String(index + 1).padStart(2,"0")) + '</span><span>' + escapeHTML(lesson.title) + '</span>';
+      button.addEventListener("click",function () { navigate(index); });
+      nav.appendChild(button);
+    });
+    if (!nav.children.length) {
+      const p = document.createElement("p"); p.className = "muted"; p.textContent = "Không tìm thấy bài phù hợp."; nav.appendChild(p);
+    }
+  }
+  function render(index) {
+    clearTimeout(timer);
+    current = index;
+    const lesson = lessons[index];
+    dirty = false;
+    byId("welcome").hidden = index !== 0;
+    const concepts = lesson.concepts.map(function (pair) {
+      return '<div class="concept"><b>' + escapeHTML(pair[0]) + '</b>' + escapeHTML(pair[1]) + '</div>';
+    }).join("");
+    const notes = lesson.explanation.map(function (note) { return "<li>" + escapeHTML(note) + "</li>"; }).join("");
+    content.innerHTML =
+      '<section class="lesson-head"><div class="kicker">Bài ' + (index + 1) + ' / ' + lessons.length + ' · ' + escapeHTML(lesson.level) + ' · ' + escapeHTML(lesson.duration) + '</div><h2 id="lesson-title" tabindex="-1">' + escapeHTML(lesson.title) + '</h2><p>' + escapeHTML(lesson.intro) + '</p></section>' +
+      '<section class="card"><h3>01 · Hiểu khái niệm</h3>' + diagram(lesson.visual) + '<div class="concepts">' + concepts + '</div></section>' +
+      '<section class="card"><h3>02 · Quan sát ví dụ</h3><div class="example-grid"><div><span class="panel-label">Mã mẫu</span><pre><code>' + escapeHTML(lesson.example) + '</code></pre></div><div><span class="panel-label">Kết quả trực tiếp</span><iframe class="preview" id="example-frame" title="Kết quả ví dụ" sandbox="allow-scripts allow-forms"></iframe></div></div><ul class="notes">' + notes + '</ul><div class="actions"><button type="button" class="secondary" id="copy-example">Mở ví dụ trong phòng thực hành</button></div></section>' +
+      '<section class="card lab" id="lab"><h3>03 · Thực hành</h3><div class="task">' + escapeHTML(lesson.task) + '</div>' +
+      '<div class="lab-grid"><div><label class="panel-label" for="editor">Mã của bạn</label><textarea class="editor" id="editor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><p class="muted">Mã tự xem trước khi bạn sửa. Dùng Ctrl + Enter để chạy lại.</p></div><div><span class="panel-label">Xem trước</span><iframe class="preview" id="lab-frame" title="Kết quả mã thực hành" sandbox="allow-scripts allow-forms"></iframe><div class="actions"><button type="button" class="secondary" id="wide">Mở rộng khung</button><button type="button" class="secondary" id="mobile">Rộng 360 px</button></div><p class="muted">Khung xem trước chạy mã cục bộ. Ảnh từ đường dẫn tệp và liên kết ngoài có thể không hiển thị ở đây.</p></div></div>' +
+      '<div class="actions"><button type="button" id="run">Chạy xem trước</button><button type="button" id="check">Kiểm tra bài</button><button type="button" class="secondary" id="download">Lưu mã thành tệp</button><button type="button" class="secondary" id="reset">Đặt lại</button></div>' +
+      '<details><summary>Gợi ý</summary><div class="hint-box">' + escapeHTML(lesson.hint) + '</div></details>' +
+      '<details><summary>Xem lời giải tham khảo</summary><pre id="solution-code"></pre><div class="actions"><button class="secondary" type="button" id="load-solution">Đưa lời giải vào trình sửa</button></div></details>' +
+      '<p class="status" id="lab-status" role="status" aria-live="polite"></p><ul class="checks" id="check-list"></ul><p class="muted">Kiểm tra tự động chỉ xác nhận một số cấu trúc. Hãy đọc lại nội dung và thử thao tác trong khung xem trước.</p></section>' +
+      (lesson.extra ? '<section class="card"><h3>04 · Mở rộng dự án trên máy</h3><ol class="notes">' + lesson.extra.map(function (s) { return "<li>" + escapeHTML(s) + "</li>"; }).join("") + '</ol></section>' : "");
+    byId("solution-code").textContent = lesson.solution;
+    const editor = byId("editor");
+    editor.value = typeof state.drafts[index] === "string" ? state.drafts[index] : lesson.starter;
+    dirty = editor.value !== lesson.starter;
+    showPreview(byId("example-frame"), lesson.example);
+    showPreview(byId("lab-frame"), editor.value);
+    function remember() { state.drafts[index] = editor.value; save(); dirty = true; }
+    function run() { showPreview(byId("lab-frame"), editor.value); }
+    function replaceCode(code) {
+      if (dirty && !window.confirm("Thay mã hiện tại bằng nội dung đã chọn?")) return;
+      editor.value = code; remember(); run();
+      byId("check-list").innerHTML = ""; byId("lab-status").textContent = "";
+    }
+    editor.addEventListener("input", function () {
+      remember(); clearTimeout(timer); timer = setTimeout(run, 450);
+    });
+    editor.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) { event.preventDefault(); run(); }
+    });
+    byId("run").addEventListener("click",run);
+    byId("wide").addEventListener("click",function () {
+      const lab = byId("lab");
+      const wide = lab.classList.toggle("wide");
+      this.textContent = wide ? "Thu gọn khung" : "Mở rộng khung";
+      this.setAttribute("aria-pressed",String(wide));
+    });
+    byId("mobile").addEventListener("click",function () {
+      const frame = byId("lab-frame");
+      const narrow = frame.classList.toggle("narrow");
+      this.textContent = narrow ? "Dùng toàn chiều rộng" : "Rộng 360 px";
+      this.setAttribute("aria-pressed",String(narrow));
+    });
+    byId("download").addEventListener("click",function () {
+      const url = URL.createObjectURL(new Blob([editor.value],{type:"text/html;charset=utf-8"}));
+      const link = document.createElement("a");
+      link.href = url; link.download = "bai-" + (index + 1) + ".html";
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); },1000);
+    });
+    byId("reset").addEventListener("click",function () { replaceCode(lesson.starter); });
+    byId("copy-example").addEventListener("click",function () { replaceCode(lesson.example); byId("lab").scrollIntoView({block:"start"}); });
+    byId("load-solution").addEventListener("click",function () { replaceCode(lesson.solution); });
+    byId("check").addEventListener("click",function () {
+      const doc = new DOMParser().parseFromString(editor.value,"text/html");
+      const results = lesson.checks.map(function (check) { return [check[0],checkRule(doc,check[1])]; });
+      byId("check-list").innerHTML = results.map(function (result) {
+        return '<li class="' + (result[1] ? "pass" : "fail") + '">' + (result[1] ? "✓ " : "○ ") + escapeHTML(result[0]) + '</li>';
+      }).join("");
+      const passed = results.every(function (result) { return result[1]; });
+      byId("lab-status").textContent = passed ? "Đã đạt các yêu cầu kiểm tra. Bài học được đánh dấu hoàn thành." : "Còn " + results.filter(function (r) { return !r[1]; }).length + " yêu cầu cần xem lại.";
+      if (passed && !state.done.includes(index)) { state.done.push(index); save(); updateNav(); }
+      run();
+    });
+    byId("prev").disabled = index === 0;
+    byId("next").disabled = index === lessons.length - 1;
+    updateNav();
+  }
+  function navigate(index) {
+    if (index < 0 || index >= lessons.length) return;
+    if (window.matchMedia("(max-width:740px)").matches) setMobileNav(false);
+    if (index !== current) { location.hash = "bai-" + (index + 1); }
+    else { byId("lesson-title").scrollIntoView({block:"start"}); }
+  }
+  function fromHash(focus) {
+    if (!location.hash) {
+      if (current !== 0) { render(0); if (focus) byId("lesson-title").focus(); }
+      return;
+    }
+    const match = /^#bai-(\d+)$/.exec(location.hash);
+    if (!match) return;
+    const index = Number(match[1]) - 1;
+    if (index < 0 || index >= lessons.length) return;
+    if (index !== current || !byId("lesson-title")) render(index);
+    if (focus) { byId("lesson-title").focus({preventScroll:true}); byId("lesson-title").scrollIntoView({block:"start"}); }
+  }
+  byId("search").addEventListener("input",updateNav);
+  function setMobileNav(open) {
+    byId("sidebar").classList.toggle("mobile-closed",!open);
+    byId("mobile-nav-toggle").setAttribute("aria-expanded",String(open));
+    byId("mobile-nav-toggle").textContent = open ? "Thu gọn danh sách" : "Danh sách bài học";
+  }
+  byId("mobile-nav-toggle").addEventListener("click",function () {
+    setMobileNav(byId("sidebar").classList.contains("mobile-closed"));
+  });
+  byId("prev").addEventListener("click",function () { navigate(current - 1); });
+  byId("next").addEventListener("click",function () { navigate(current + 1); });
+  const dialog = byId("reference-dialog");
+  byId("reference").addEventListener("click",function () { dialog.showModal(); });
+  byId("close-ref").addEventListener("click",function () { dialog.close(); });
+  window.addEventListener("hashchange",function () { fromHash(true); });
+  render(0);
+  fromHash(false);
+})();
+</script>
+</body>
+</html>
